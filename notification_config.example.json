@@ -1,0 +1,24 @@
+{
+  "email": {
+    "enabled": false,
+    "smtp_host": "",
+    "smtp_port": 587,
+    "smtp_user": "",
+    "smtp_password": "",
+    "from_email": "",
+    "from_name": "Accord Task Board",
+    "use_tls": true
+  },
+  "whatsapp": {
+    "enabled": false,
+    "provider": "meta_cloud_api",
+    "phone_number_id": "",
+    "access_token": "",
+    "to_number": ""
+  },
+  "telegram": {
+    "enabled": false,
+    "bot_token": "",
+    "default_chat_id": ""
+  }
+}

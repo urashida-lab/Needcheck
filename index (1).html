@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accord Master Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">AT</div>
+          <div>
+            <p class="eyebrow">Accord Tech Solution</p>
+            <h1>Master Dashboard</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="departmentNav" aria-label="Department navigation"></nav>
+
+        <section class="side-panel">
+          <p class="panel-title">Quick Actions</p>
+          <button class="secondary full" type="button" id="masterViewBtn">Master View</button>
+          <button class="secondary full" type="button" id="loadTemplateBtn">Add Daily Templates</button>
+          <button class="secondary full danger-soft" type="button" id="clearDoneBtn">Clear Done Today</button>
+        </section>
+
+        <section class="side-panel">
+          <p class="panel-title">Notifications</p>
+          <button class="secondary full" type="button" id="enableNotificationsBtn">Enable Browser Alerts</button>
+          <p class="status-text" id="notificationStatus">Browser alerts are optional.</p>
+          <p class="status-text" id="autoNotifyStatus">Email/Telegram auto-send server not checked yet.</p>
+        </section>
+
+        <section class="side-panel">
+          <p class="panel-title">Backup</p>
+          <div class="backup-actions">
+            <button class="icon-button" type="button" id="exportBtn" title="Export data" aria-label="Export data">D</button>
+            <label class="icon-button file-label" title="Import data" aria-label="Import data">
+              U
+              <input id="importInput" type="file" accept="application/json">
+            </label>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="dayName">Today</p>
+            <h2 id="pageTitle">All Department Progress</h2>
+          </div>
+          <div class="date-control">
+            <button class="icon-button" type="button" id="prevDayBtn" title="Previous day" aria-label="Previous day">&lt;</button>
+            <input type="date" id="datePicker" aria-label="Selected date">
+            <button class="icon-button" type="button" id="nextDayBtn" title="Next day" aria-label="Next day">&gt;</button>
+          </div>
+        </header>
+
+        <section class="stats-row" aria-label="Daily progress">
+          <div class="stat-box accent-a">
+            <span class="stat-value" id="totalCount">0</span>
+            <span class="stat-label">Total Tasks</span>
+          </div>
+          <div class="stat-box accent-b">
+            <span class="stat-value" id="doneCount">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <div class="stat-box accent-c">
+            <span class="stat-value" id="pendingCount">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+          <div class="stat-box accent-d">
+            <span class="stat-value" id="overdueCount">0</span>
+            <span class="stat-label">Overdue</span>
+          </div>
+          <div class="stat-box wide">
+            <span class="progress-track"><span id="progressFill"></span></span>
+            <span class="stat-label" id="progressLabel">0% complete</span>
+          </div>
+        </section>
+
+        <section class="department-grid" id="departmentGrid" aria-label="Department cards"></section>
+
+        <section class="workspace">
+          <section class="task-composer" aria-label="Add a task">
+            <div class="section-heading compact">
+              <div>
+                <p class="panel-title">Create Task</p>
+                <h3 id="composerTitle">Add task to selected department</h3>
+              </div>
+              <span id="savedState">Saved</span>
+            </div>
+            <form id="taskForm">
+              <input id="taskTitle" type="text" maxlength="160" placeholder="Task title" required>
+              <select id="taskDepartment" aria-label="Department"></select>
+              <select id="taskCategory" aria-label="Category"></select>
+              <select id="taskPriority" aria-label="Priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <select id="taskOwner" aria-label="Owner"></select>
+              <select id="taskClient" aria-label="Client"></select>
+              <input id="taskDeadline" type="datetime-local" aria-label="Deadline">
+              <select id="taskReminder" aria-label="Reminder time">
+                <option value="0">At deadline</option>
+                <option value="15">15 min before</option>
+                <option value="30" selected>30 min before</option>
+                <option value="60">1 hour before</option>
+                <option value="1440">1 day before</option>
+              </select>
+              <button class="primary" type="submit">Add Task</button>
+            </form>
+          </section>
+
+          <section class="content-grid">
+            <div class="task-section">
+              <div class="section-heading">
+                <div>
+                  <p class="panel-title" id="activeDepartmentLabel">Master View</p>
+                  <h3 id="taskListTitle">All Department Tasks</h3>
+                </div>
+                <div class="filter-tabs" role="group" aria-label="Task filters">
+                  <button class="filter-button active" type="button" data-filter="all">All</button>
+                  <button class="filter-button" type="button" data-filter="pending">Pending</button>
+                  <button class="filter-button" type="button" data-filter="completed">Done</button>
+                </div>
+              </div>
+              <div class="task-list" id="taskList"></div>
+            </div>
+
+            <aside class="control-column">
+              <section class="mini-panel">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="panel-title">Team</p>
+                    <h3>Members</h3>
+                  </div>
+                </div>
+                <form class="stack-form" id="memberForm">
+                  <input id="memberName" type="text" maxlength="60" placeholder="Member name" required>
+                  <input id="memberRole" type="text" maxlength="60" placeholder="Role">
+                  <select id="memberDepartment" aria-label="Member department"></select>
+                  <input id="memberWhatsapp" type="tel" maxlength="30" placeholder="WhatsApp number">
+                  <input id="memberEmail" type="email" maxlength="120" placeholder="Email address">
+                  <input id="memberTelegram" type="text" maxlength="80" placeholder="Telegram chat ID">
+                  <button class="secondary full" type="submit">Add Member</button>
+                </form>
+                <div class="mini-list" id="memberList"></div>
+              </section>
+
+              <section class="mini-panel">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="panel-title">Clients</p>
+                    <h3>Client System</h3>
+                  </div>
+                </div>
+                <form class="stack-form" id="clientForm">
+                  <input id="clientName" type="text" maxlength="80" placeholder="Client or project name" required>
+                  <input id="clientWhatsapp" type="tel" maxlength="30" placeholder="WhatsApp number">
+                  <input id="clientEmail" type="email" maxlength="120" placeholder="Email address">
+                  <button class="secondary full" type="submit">Add Client</button>
+                </form>
+                <div class="mini-list" id="clientList"></div>
+              </section>
+
+              <section class="mini-panel">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="panel-title">Daily Notes</p>
+                    <h3>Report</h3>
+                  </div>
+                </div>
+                <textarea id="dailyNotes" placeholder="Updates, blockers, wins, next focus"></textarea>
+                <div id="dailyReport" class="report-lines"></div>
+                <button class="secondary full" type="button" id="copyReportBtn">Copy Report</button>
+              </section>
+            </aside>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="taskTemplate">
+      <article class="task-item">
+        <button class="check-button" type="button" aria-label="Toggle task"></button>
+        <div class="task-body">
+          <div class="task-main">
+            <p class="task-title"></p>
+            <span class="priority-pill"></span>
+          </div>
+          <div class="task-meta">
+            <span class="department"></span>
+            <span class="category"></span>
+            <span class="owner"></span>
+            <span class="client"></span>
+            <span class="deadline"></span>
+          </div>
+        </div>
+        <button class="icon-button notify-button" type="button" title="Send email/Telegram" aria-label="Send email/Telegram">N</button>
+        <a class="icon-button whatsapp-button" title="Open WhatsApp message" aria-label="Open WhatsApp message" target="_blank" rel="noreferrer">W</a>
+        <a class="icon-button email-button" title="Open email message" aria-label="Open email message">E</a>
+        <button class="icon-button delete-button" type="button" title="Delete task" aria-label="Delete task">X</button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

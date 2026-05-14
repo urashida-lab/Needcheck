@@ -1,0 +1,2826 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accord Master Dashboard</title>
+    <style>
+:root {
+  color-scheme: light;
+  --ink: #182033;
+  --muted: #667085;
+  --line: rgba(255, 255, 255, 0.58);
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-strong: rgba(255, 255, 255, 0.9);
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --shadow: 0 22px 60px rgba(17, 24, 39, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(239, 71, 111, 0.24), transparent 28%),
+    radial-gradient(circle at 86% 12%, rgba(37, 99, 235, 0.22), transparent 26%),
+    radial-gradient(circle at 72% 84%, rgba(34, 197, 94, 0.18), transparent 26%),
+    linear-gradient(135deg, #f8fafc 0%, #eef2ff 44%, #ecfeff 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 21px;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+h3 {
+  margin-bottom: 0;
+  font-size: 17px;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border-right: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.75);
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark,
+.department-badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ef476f, #2563eb);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.24);
+}
+
+.eyebrow,
+.panel-title {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.nav-list,
+.side-panel,
+.stack-form,
+.mini-list {
+  display: grid;
+  gap: 10px;
+}
+
+.nav-item,
+.secondary,
+.primary,
+.icon-button,
+.file-label,
+.filter-button {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 10px 22px rgba(17, 24, 39, 0.08);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.nav-item.active,
+.primary,
+.filter-button.active {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.nav-dot {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.side-panel,
+.task-composer,
+.task-section,
+.mini-panel,
+.stat-box,
+.department-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px) saturate(1.15);
+}
+
+.side-panel {
+  padding: 14px;
+}
+
+.secondary,
+.primary {
+  padding: 0 14px;
+  font-weight: 800;
+}
+
+.primary:hover {
+  background: linear-gradient(135deg, var(--primary-dark), #6d28d9);
+}
+
+.danger-soft {
+  color: var(--danger);
+}
+
+.full {
+  width: 100%;
+}
+
+.status-text,
+.subtle {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.backup-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-button,
+.file-label {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.file-label input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.main-area {
+  min-width: 0;
+  padding: 28px;
+}
+
+.topbar,
+.stats-row,
+.department-grid,
+.workspace {
+  width: min(1280px, 100%);
+  margin-inline: auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.date-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+input,
+select {
+  padding: 0 12px;
+}
+
+textarea {
+  min-height: 132px;
+  resize: vertical;
+  padding: 12px;
+  line-height: 1.5;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+.file-label:focus-within {
+  outline: 3px solid rgba(37, 99, 235, 0.2);
+  outline-offset: 2px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr)) minmax(240px, 1.6fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  min-height: 92px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.stat-box::after {
+  content: "";
+  position: absolute;
+  inset: auto -30px -36px auto;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  opacity: 0.14;
+  background: currentColor;
+}
+
+.accent-a {
+  color: #ef476f;
+}
+
+.accent-b {
+  color: #16a34a;
+}
+
+.accent-c {
+  color: #2563eb;
+}
+
+.accent-d {
+  color: #dc2626;
+}
+
+.stat-value {
+  color: var(--ink);
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.progress-track {
+  display: block;
+  width: 100%;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.progress-track span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ef476f, #f59e0b, #22c55e, #06b6d4, #8b5cf6);
+  transition: width 180ms ease;
+}
+
+.department-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.department-card {
+  display: grid;
+  gap: 10px;
+  min-height: 174px;
+  padding: 16px;
+  text-align: left;
+  border-top: 5px solid var(--department-color);
+}
+
+.department-card.active {
+  background: var(--panel-strong);
+  transform: translateY(-2px);
+}
+
+.department-card .department-badge {
+  width: 42px;
+  height: 42px;
+  background: var(--department-color);
+}
+
+.department-card span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.department-card strong {
+  font-size: 17px;
+}
+
+.card-progress {
+  color: var(--ink) !important;
+}
+
+.workspace {
+  display: grid;
+  gap: 16px;
+}
+
+.task-composer {
+  overflow: hidden;
+}
+
+.task-composer form {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(130px, 1fr));
+  gap: 10px;
+  padding: 14px;
+}
+
+.task-composer .primary {
+  min-width: 120px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.section-heading.compact {
+  min-height: 58px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-button {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.task-list {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) repeat(4, 42px);
+  align-items: center;
+  gap: 10px;
+  min-height: 82px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-left: 5px solid var(--department-color);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.task-item.done {
+  background: #f0fdf4;
+}
+
+.task-item.overdue {
+  background: #fff1f2;
+}
+
+.task-item.due-today:not(.overdue) {
+  background: #fffbeb;
+}
+
+.check-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.task-item.done .check-button {
+  border-color: var(--success);
+  background: var(--success);
+}
+
+.task-item.done .check-button::after {
+  content: "\2713";
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.task-body {
+  min-width: 0;
+}
+
+.task-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.task-title {
+  flex: 1;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+  font-weight: 900;
+}
+
+.task-item.done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.task-meta span,
+.priority-pill {
+  min-height: 23px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #334155;
+  background: #f1f5f9;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.task-meta .department {
+  color: #fff;
+  background: var(--department-color);
+}
+
+.task-meta .deadline {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.task-item.overdue .deadline {
+  color: var(--danger);
+  background: #fee2e2;
+}
+
+.priority-high {
+  color: #be123c;
+  background: #ffe4e6;
+}
+
+.priority-medium {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.priority-low {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.notify-button {
+  color: #7c3aed;
+}
+
+.whatsapp-button {
+  color: #0f9f60;
+}
+
+.email-button {
+  color: #2563eb;
+}
+
+.delete-button,
+.mini-danger {
+  color: var(--danger);
+}
+
+.control-column {
+  display: grid;
+  gap: 16px;
+}
+
+.mini-panel {
+  overflow: hidden;
+}
+
+.stack-form {
+  padding: 14px;
+}
+
+.mini-list {
+  padding: 0 14px 14px;
+}
+
+.mini-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.mini-row div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mini-row span,
+.mini-row small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.mini-danger {
+  min-height: 32px;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 8px;
+  background: #fff1f2;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.report-lines {
+  display: grid;
+  gap: 7px;
+  padding: 0 14px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.report-lines p {
+  margin-bottom: 0;
+}
+
+.project-hub {
+  overflow: hidden;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  padding: 14px;
+}
+
+.hub-main,
+.hub-side {
+  display: grid;
+  gap: 14px;
+}
+
+.hub-tags {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hub-tag-card {
+  display: grid;
+  gap: 10px;
+  min-height: 160px;
+  padding: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.hub-tag-card strong {
+  font-size: 16px;
+}
+
+.hub-link {
+  display: grid;
+  gap: 4px;
+  padding: 9px;
+  border-radius: 8px;
+  background: #f8fafc;
+  text-decoration: none;
+}
+
+.hub-link span {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.hub-link small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.hub-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.hub-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.hub-table th,
+.hub-table td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  text-align: left;
+}
+
+.hub-table th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.hub-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.hub-filter-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.hub-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+}
+
+.hub-summary-box {
+  display: grid;
+  gap: 5px;
+  min-height: 78px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.hub-summary-box strong {
+  font-size: 24px;
+}
+
+.hub-summary-box span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hub-chart {
+  display: grid;
+  gap: 10px;
+  padding: 0 14px 14px;
+}
+
+.hub-bar-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 70px;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.hub-bar-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.hub-bar-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2563eb, #22c55e);
+}
+
+.inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.62);
+  font-weight: 800;
+}
+
+/* Compact dashboard polish */
+body {
+  font-size: 13px;
+}
+
+h1 {
+  font-size: 18px;
+}
+
+h2 {
+  font-size: clamp(22px, 2.6vw, 32px);
+}
+
+h3 {
+  font-size: 15px;
+}
+
+.app-shell {
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.sidebar {
+  gap: 12px;
+  padding: 16px;
+}
+
+.main-area {
+  padding: 18px;
+}
+
+.brand-mark,
+.department-badge {
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.18);
+}
+
+.eyebrow,
+.panel-title,
+.status-text,
+.subtle {
+  font-size: 11px;
+}
+
+.side-panel {
+  padding: 10px;
+}
+
+.nav-list,
+.side-panel,
+.stack-form,
+.mini-list,
+.workspace,
+.control-column,
+.hub-main,
+.hub-side {
+  gap: 8px;
+}
+
+.nav-item,
+.secondary,
+.primary,
+.icon-button,
+.file-label,
+.filter-button,
+input,
+select {
+  min-height: 34px;
+}
+
+.nav-item,
+.secondary,
+.primary {
+  padding-inline: 10px;
+  font-size: 12px;
+}
+
+.icon-button,
+.file-label {
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+}
+
+.topbar {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.stats-row,
+.department-grid {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stat-box {
+  min-height: 68px;
+  padding: 10px;
+}
+
+.stat-value {
+  font-size: 24px;
+}
+
+.stat-label {
+  font-size: 11px;
+}
+
+.department-grid {
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+}
+
+.department-card {
+  gap: 7px;
+  min-height: 128px;
+  padding: 10px;
+}
+
+.department-card .department-badge {
+  width: 34px;
+  height: 34px;
+}
+
+.department-card strong,
+.hub-tag-card strong {
+  font-size: 14px;
+}
+
+.department-card span,
+.hub-link span,
+.report-lines,
+.hub-table {
+  font-size: 12px;
+}
+
+.task-composer form,
+.stack-form,
+.task-list,
+.hub-grid,
+.hub-filter-form,
+.hub-summary {
+  gap: 8px;
+  padding: 10px;
+}
+
+.task-composer form {
+  grid-template-columns: minmax(180px, 1.4fr) repeat(4, minmax(110px, 1fr));
+}
+
+.content-grid,
+.hub-grid {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 10px;
+}
+
+.section-heading {
+  gap: 8px;
+  min-height: 48px;
+  padding-inline: 12px;
+}
+
+.section-heading.compact {
+  min-height: 44px;
+}
+
+.filter-tabs {
+  gap: 6px;
+}
+
+.filter-button {
+  padding-inline: 10px;
+  font-size: 12px;
+}
+
+.task-list {
+  gap: 8px;
+}
+
+.task-item {
+  grid-template-columns: 34px minmax(0, 1fr) repeat(4, 34px);
+  gap: 8px;
+  min-height: 66px;
+  padding: 9px;
+}
+
+.check-button {
+  width: 28px;
+  height: 28px;
+}
+
+.task-title {
+  margin-bottom: 5px;
+}
+
+.task-meta {
+  gap: 5px;
+}
+
+.task-meta span,
+.priority-pill {
+  min-height: 20px;
+  padding: 3px 7px;
+  font-size: 11px;
+}
+
+textarea {
+  min-height: 96px;
+  padding: 10px;
+}
+
+.mini-row {
+  gap: 8px;
+  padding: 8px;
+}
+
+.mini-row span,
+.mini-row small,
+.mini-danger,
+.hub-link small,
+.hub-table th,
+.hub-summary-box span,
+.hub-bar-row {
+  font-size: 11px;
+}
+
+.report-lines,
+.mini-list,
+.inline-actions,
+.hub-chart {
+  padding: 0 10px 10px;
+}
+
+.hub-tags {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hub-tag-card {
+  gap: 8px;
+  min-height: 126px;
+  padding: 10px;
+}
+
+.hub-link {
+  padding: 7px;
+}
+
+.hub-table th,
+.hub-table td {
+  padding: 8px;
+}
+
+.hub-summary-box {
+  min-height: 62px;
+  padding: 9px;
+}
+
+.hub-summary-box strong {
+  font-size: 20px;
+}
+
+.hub-filter-form {
+  grid-template-columns: 1.2fr 1fr 1fr auto;
+}
+
+.hub-bar-row {
+  grid-template-columns: 120px minmax(0, 1fr) 56px;
+}
+
+.empty-state {
+  min-height: 160px;
+}
+
+@media (max-width: 1180px) {
+  .department-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .task-composer form,
+  .content-grid,
+  .hub-grid,
+  .hub-filter-form,
+  .hub-summary,
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-tags {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 880px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .department-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .main-area,
+  .sidebar {
+    padding: 16px;
+  }
+
+  .department-grid,
+  .nav-list {
+    grid-template-columns: 1fr;
+  }
+
+  .date-control {
+    justify-content: space-between;
+  }
+
+  .date-control input {
+    min-width: 0;
+  }
+
+  .section-heading {
+    align-items: stretch;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 12px;
+  }
+
+  .filter-tabs {
+    width: 100%;
+  }
+
+  .filter-button {
+    flex: 1;
+  }
+
+  .task-item {
+    grid-template-columns: 38px minmax(0, 1fr) 38px 38px;
+  }
+
+  .hub-tags {
+    grid-template-columns: 1fr;
+  }
+
+  .task-item .email-button,
+  .task-item .delete-button {
+    grid-column: auto;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">AT</div>
+          <div>
+            <p class="eyebrow">Accord Tech Solution</p>
+            <h1>Master Dashboard</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="departmentNav" aria-label="Department navigation"></nav>
+
+        <section class="side-panel">
+          <p class="panel-title">Quick Actions</p>
+          <button class="secondary full" type="button" id="masterViewBtn">Master View</button>
+          <button class="secondary full" type="button" id="loadTemplateBtn">Add Daily Templates</button>
+          <button class="secondary full danger-soft" type="button" id="clearDoneBtn">Clear Done Today</button>
+        </section>
+
+        <section class="side-panel">
+          <p class="panel-title">Notifications</p>
+          <button class="secondary full" type="button" id="enableNotificationsBtn">Enable Browser Alerts</button>
+          <p class="status-text" id="notificationStatus">Browser alerts are optional.</p>
+          <p class="status-text" id="autoNotifyStatus">Email/Telegram/WhatsApp auto-send server not checked yet.</p>
+        </section>
+
+        <section class="side-panel">
+          <p class="panel-title">Backup</p>
+          <div class="backup-actions">
+            <button class="icon-button" type="button" id="exportBtn" title="Export data" aria-label="Export data">D</button>
+            <label class="icon-button file-label" title="Import data" aria-label="Import data">
+              U
+              <input id="importInput" type="file" accept="application/json">
+            </label>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="dayName">Today</p>
+            <h2 id="pageTitle">All Department Progress</h2>
+          </div>
+          <div class="date-control">
+            <button class="icon-button" type="button" id="prevDayBtn" title="Previous day" aria-label="Previous day">&lt;</button>
+            <input type="date" id="datePicker" aria-label="Selected date">
+            <button class="icon-button" type="button" id="nextDayBtn" title="Next day" aria-label="Next day">&gt;</button>
+          </div>
+        </header>
+
+        <section class="stats-row" aria-label="Daily progress">
+          <div class="stat-box accent-a">
+            <span class="stat-value" id="totalCount">0</span>
+            <span class="stat-label">Total Tasks</span>
+          </div>
+          <div class="stat-box accent-b">
+            <span class="stat-value" id="doneCount">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <div class="stat-box accent-c">
+            <span class="stat-value" id="pendingCount">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+          <div class="stat-box accent-d">
+            <span class="stat-value" id="overdueCount">0</span>
+            <span class="stat-label">Overdue</span>
+          </div>
+          <div class="stat-box wide">
+            <span class="progress-track"><span id="progressFill"></span></span>
+            <span class="stat-label" id="progressLabel">0% complete</span>
+          </div>
+        </section>
+
+        <section class="department-grid" id="departmentGrid" aria-label="Department cards"></section>
+
+        <section class="workspace">
+          <section class="task-composer" aria-label="Add a task">
+            <div class="section-heading compact">
+              <div>
+                <p class="panel-title">Create Task</p>
+                <h3 id="composerTitle">Add task to selected department</h3>
+              </div>
+              <span id="savedState">Saved</span>
+            </div>
+            <form id="taskForm">
+              <input id="taskTitle" type="text" maxlength="160" placeholder="Task title" required>
+              <select id="taskDepartment" aria-label="Department"></select>
+              <select id="taskCategory" aria-label="Category"></select>
+              <select id="taskPriority" aria-label="Priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <select id="taskOwner" aria-label="Owner"></select>
+              <select id="taskClient" aria-label="Client"></select>
+              <input id="taskDeadline" type="datetime-local" aria-label="Deadline">
+              <select id="taskReminder" aria-label="Reminder time">
+                <option value="0">At deadline</option>
+                <option value="15">15 min before</option>
+                <option value="30" selected>30 min before</option>
+                <option value="60">1 hour before</option>
+                <option value="1440">1 day before</option>
+              </select>
+              <button class="primary" type="submit">Add Task</button>
+            </form>
+          </section>
+
+          <section class="content-grid">
+            <div class="task-section">
+              <div class="section-heading">
+                <div>
+                  <p class="panel-title" id="activeDepartmentLabel">Master View</p>
+                  <h3 id="taskListTitle">All Department Tasks</h3>
+                </div>
+                <div class="filter-tabs" role="group" aria-label="Task filters">
+                  <button class="filter-button active" type="button" data-filter="all">All</button>
+                  <button class="filter-button" type="button" data-filter="pending">Pending</button>
+                  <button class="filter-button" type="button" data-filter="completed">Done</button>
+                </div>
+              </div>
+              <div class="task-list" id="taskList"></div>
+            </div>
+
+            <aside class="control-column">
+              <section class="mini-panel">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="panel-title">Team</p>
+                    <h3>Members</h3>
+                  </div>
+                </div>
+                <form class="stack-form" id="memberForm">
+                  <input id="memberName" type="text" maxlength="60" placeholder="Member name" required>
+                  <input id="memberRole" type="text" maxlength="60" placeholder="Role">
+                  <select id="memberDepartment" aria-label="Member department"></select>
+                  <input id="memberWhatsapp" type="tel" maxlength="30" placeholder="WhatsApp number">
+                  <input id="memberEmail" type="email" maxlength="120" placeholder="Email address">
+                  <input id="memberTelegram" type="text" maxlength="80" placeholder="Telegram chat ID">
+                  <button class="secondary full" type="submit">Add Member</button>
+                </form>
+                <div class="mini-list" id="memberList"></div>
+              </section>
+
+              <section class="mini-panel">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="panel-title">Clients</p>
+                    <h3>Client System</h3>
+                  </div>
+                </div>
+                <form class="stack-form" id="clientForm">
+                  <input id="clientName" type="text" maxlength="80" placeholder="Client or project name" required>
+                  <input id="clientWhatsapp" type="tel" maxlength="30" placeholder="WhatsApp number">
+                  <input id="clientEmail" type="email" maxlength="120" placeholder="Email address">
+                  <button class="secondary full" type="submit">Add Client</button>
+                </form>
+                <div class="mini-list" id="clientList"></div>
+              </section>
+
+              <section class="mini-panel">
+                <div class="section-heading compact">
+                  <div>
+                    <p class="panel-title">Daily Notes</p>
+                    <h3>Report</h3>
+                  </div>
+                </div>
+                <textarea id="dailyNotes" placeholder="Updates, blockers, wins, next focus"></textarea>
+                <div id="dailyReport" class="report-lines"></div>
+                <button class="secondary full" type="button" id="copyReportBtn">Copy Report</button>
+              </section>
+            </aside>
+          </section>
+
+          <section class="task-section project-hub" aria-label="Project Hub">
+            <div class="section-heading">
+              <div>
+                <p class="panel-title">Project Hub</p>
+                <h3>Tagged Sheets, Documents, Reports, and Work Program</h3>
+              </div>
+            </div>
+            <div class="hub-grid">
+              <div class="hub-main">
+                <div class="hub-tags" id="projectTagGrid"></div>
+                <div class="mini-panel">
+                  <div class="section-heading compact">
+                    <div>
+                      <p class="panel-title">Work Program</p>
+                      <h3>Date-wise Dashboard</h3>
+                    </div>
+                  </div>
+                  <div class="hub-filter-form">
+                    <select id="workDashboardProject" aria-label="Dashboard project"></select>
+                    <input id="workDashboardStart" type="date" aria-label="Start date">
+                    <input id="workDashboardEnd" type="date" aria-label="End date">
+                    <button class="secondary full" type="button" id="clearWorkDashboardFiltersBtn">Clear Filters</button>
+                  </div>
+                  <div class="hub-summary" id="workDashboardSummary"></div>
+                  <div class="hub-chart" id="workDashboardChart"></div>
+                  <form class="stack-form" id="workProgramForm">
+                    <input id="workProgramDate" type="date" aria-label="Work date">
+                    <select id="workProgramTag" aria-label="Project tag"></select>
+                    <input id="workProgramTitle" type="text" maxlength="140" placeholder="Work item or program" required>
+                    <input id="workProgramOwner" type="text" maxlength="80" placeholder="Owner / responsible person">
+                    <input id="workProgramAmount" type="number" min="0" step="1" placeholder="Quantity / count">
+                    <button class="secondary full" type="submit">Add Work Entry</button>
+                  </form>
+                  <div class="hub-table-wrap">
+                    <table class="hub-table" aria-label="Date-wise project work summary">
+                      <thead id="workProgramHead"></thead>
+                      <tbody id="workProgramBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="hub-side">
+                <section class="mini-panel">
+                  <div class="section-heading compact">
+                    <div>
+                      <p class="panel-title">Worksheets</p>
+                      <h3>Sheets and Documents</h3>
+                    </div>
+                  </div>
+                  <form class="stack-form" id="projectLinkForm">
+                    <select id="projectLinkTag" aria-label="Project tag"></select>
+                    <input id="projectLinkTitle" type="text" maxlength="100" placeholder="Sheet or document name" required>
+                    <input id="projectLinkUrl" type="url" maxlength="400" placeholder="Paste Google Sheet / Doc link" required>
+                    <button class="secondary full" type="submit">Add Link</button>
+                  </form>
+                </section>
+
+                <section class="mini-panel">
+                  <div class="section-heading compact">
+                    <div>
+                      <p class="panel-title">Reports</p>
+                      <h3>Shared Updates</h3>
+                    </div>
+                  </div>
+                  <form class="stack-form" id="projectReportForm">
+                    <select id="projectReportTag" aria-label="Project tag"></select>
+                    <textarea id="projectReportText" placeholder="Report update, blocker, result, or next action" required></textarea>
+                    <button class="secondary full" type="submit">Add Report</button>
+                  </form>
+                  <div class="mini-list" id="projectReportList"></div>
+                  <div class="inline-actions">
+                    <button class="secondary full" type="button" id="copyProjectReportBtn">Copy Project Report</button>
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="taskTemplate">
+      <article class="task-item">
+        <button class="check-button" type="button" aria-label="Toggle task"></button>
+        <div class="task-body">
+          <div class="task-main">
+            <p class="task-title"></p>
+            <span class="priority-pill"></span>
+          </div>
+          <div class="task-meta">
+            <span class="department"></span>
+            <span class="category"></span>
+            <span class="owner"></span>
+            <span class="client"></span>
+            <span class="deadline"></span>
+          </div>
+        </div>
+        <button class="icon-button notify-button" type="button" title="Send email/Telegram" aria-label="Send email/Telegram">N</button>
+        <a class="icon-button whatsapp-button" title="Open WhatsApp message" aria-label="Open WhatsApp message" target="_blank" rel="noreferrer">W</a>
+        <a class="icon-button email-button" title="Open Gmail message" aria-label="Open Gmail message" target="_blank" rel="noreferrer">E</a>
+        <button class="icon-button delete-button" type="button" title="Delete task" aria-label="Delete task">X</button>
+      </article>
+    </template>
+
+    <script>
+(function () {
+  const STORAGE_KEY = "accordMasterDashboard.v2";
+  const LEGACY_STORAGE_KEY = "etiDailyTasks.v1";
+  const AUTO_NOTIFY_ENDPOINT = "http://127.0.0.1:8765/api/notify-task";
+  const DEFAULT_REMINDER_MINUTES = 30;
+  const NOTIFICATION_CHECK_MS = 60000;
+  const OWNER_NAME = "Waresur Rahman";
+  const OWNER_WHATSAPP = "88018397447947";
+  const TEAM_MEMBER_VERSION = "2026-05-14-whatsapp-email-targets";
+
+  const departments = [
+    { id: "lead-generation", name: "Lead Generation", short: "LG", color: "#ef476f", categories: ["Prospecting", "Research", "Verification", "List Cleaning", "Reporting"] },
+    { id: "email-marketing", name: "Email Marketing", short: "EM", color: "#f59e0b", categories: ["Campaign Setup", "Copy Review", "Sending", "Replies", "Reporting"] },
+    { id: "market-research", name: "Market Research", short: "MR", color: "#06b6d4", categories: ["Industry Research", "Competitor Research", "Data Collection", "Summary", "Reporting"] },
+    { id: "project-management", name: "Project Management", short: "PM", color: "#8b5cf6", categories: ["Planning", "Deadline", "Client Update", "Review", "Reporting"] },
+    { id: "team-operations", name: "Team Operations", short: "TO", color: "#22c55e", categories: ["Assignment", "Follow Up", "Quality Check", "Training", "Reporting"] }
+  ];
+
+  const projectTags = ["SD SKU", "SD", "ILSD", "Email Marketing"];
+
+  const defaultMembers = [
+    { id: uid(), name: "Waresur Rahman", role: "CEO", departmentId: "team-operations", whatsapp: "8801818726478", email: "wrahman@accordtechbd.com", telegram: "1818726478" },
+    { id: uid(), name: "Jaya Mrittiqua Suzana", role: "ED", departmentId: "team-operations", whatsapp: "8801857771867", email: "jsuzana@accordtechbd.com", telegram: "1857771867" },
+    { id: uid(), name: "Rajjabi", role: "Team Lead", departmentId: "lead-generation", whatsapp: "8801686333161", email: "rajjabiats@gmail.com", telegram: "7571455483" },
+    { id: uid(), name: "Rashed", role: "Team Lead", departmentId: "market-research", whatsapp: "8801633344648", email: "rashedsats@gmail.com", telegram: "1715843186" },
+    { id: uid(), name: "Mahfuzur", role: "Email Marketing", departmentId: "email-marketing", whatsapp: "8801798050915", email: "mahfuzur.rahmanats@gmail.com", telegram: "1798050915" }
+  ];
+
+  const templates = [
+    ["Review yesterday's pending work", "team-operations", "Follow Up", "High", OWNER_NAME],
+    ["Set top 3 daily priorities for every department", "project-management", "Planning", "High", OWNER_NAME],
+    ["Build fresh lead list from LinkedIn and Google search", "lead-generation", "Prospecting", "High", "Rajjabi"],
+    ["Verify company, website, industry, and decision maker", "lead-generation", "Verification", "High", "Rashed"],
+    ["Clean duplicate, bounced, and invalid lead records", "lead-generation", "List Cleaning", "Medium", OWNER_NAME],
+    ["Segment leads by industry, country, and campaign fit", "lead-generation", "Research", "Medium", OWNER_NAME],
+    ["Prepare email campaign contact sheet", "email-marketing", "Campaign Setup", "High", OWNER_NAME],
+    ["Check subject lines, email copy, and merge fields", "email-marketing", "Copy Review", "High", "Mahfuzur"],
+    ["Review campaign replies, bounces, and unsubscribes", "email-marketing", "Replies", "High", OWNER_NAME],
+    ["Update interested prospect follow-up status", "email-marketing", "Replies", "High", OWNER_NAME],
+    ["Research target market trends and competitor signals", "market-research", "Industry Research", "Medium", "Rashed"],
+    ["Prepare daily research summary for project decisions", "market-research", "Summary", "Medium", OWNER_NAME],
+    ["Check client project deadlines and blockers", "project-management", "Deadline", "High", OWNER_NAME],
+    ["Send client update for active projects", "project-management", "Client Update", "Medium", OWNER_NAME],
+    ["Follow up with team members on blockers", "team-operations", "Follow Up", "Medium", OWNER_NAME],
+    ["Review quality score for submitted research", "team-operations", "Quality Check", "High", OWNER_NAME]
+  ];
+
+  const state = {
+    selectedDate: todayIso(),
+    selectedDepartmentId: null,
+    activeFilter: "all",
+    data: loadData()
+  };
+
+  const els = {
+    departmentNav: document.getElementById("departmentNav"),
+    masterViewBtn: document.getElementById("masterViewBtn"),
+    loadTemplateBtn: document.getElementById("loadTemplateBtn"),
+    clearDoneBtn: document.getElementById("clearDoneBtn"),
+    enableNotificationsBtn: document.getElementById("enableNotificationsBtn"),
+    notificationStatus: document.getElementById("notificationStatus"),
+    autoNotifyStatus: document.getElementById("autoNotifyStatus"),
+    datePicker: document.getElementById("datePicker"),
+    prevDayBtn: document.getElementById("prevDayBtn"),
+    nextDayBtn: document.getElementById("nextDayBtn"),
+    dayName: document.getElementById("dayName"),
+    pageTitle: document.getElementById("pageTitle"),
+    totalCount: document.getElementById("totalCount"),
+    doneCount: document.getElementById("doneCount"),
+    pendingCount: document.getElementById("pendingCount"),
+    overdueCount: document.getElementById("overdueCount"),
+    progressFill: document.getElementById("progressFill"),
+    progressLabel: document.getElementById("progressLabel"),
+    departmentGrid: document.getElementById("departmentGrid"),
+    taskForm: document.getElementById("taskForm"),
+    taskTitle: document.getElementById("taskTitle"),
+    taskDepartment: document.getElementById("taskDepartment"),
+    taskCategory: document.getElementById("taskCategory"),
+    taskPriority: document.getElementById("taskPriority"),
+    taskOwner: document.getElementById("taskOwner"),
+    taskClient: document.getElementById("taskClient"),
+    taskDeadline: document.getElementById("taskDeadline"),
+    taskReminder: document.getElementById("taskReminder"),
+    composerTitle: document.getElementById("composerTitle"),
+    activeDepartmentLabel: document.getElementById("activeDepartmentLabel"),
+    taskListTitle: document.getElementById("taskListTitle"),
+    taskList: document.getElementById("taskList"),
+    taskTemplate: document.getElementById("taskTemplate"),
+    savedState: document.getElementById("savedState"),
+    memberForm: document.getElementById("memberForm"),
+    memberName: document.getElementById("memberName"),
+    memberRole: document.getElementById("memberRole"),
+    memberDepartment: document.getElementById("memberDepartment"),
+    memberWhatsapp: document.getElementById("memberWhatsapp"),
+    memberEmail: document.getElementById("memberEmail"),
+    memberTelegram: document.getElementById("memberTelegram"),
+    memberList: document.getElementById("memberList"),
+    clientForm: document.getElementById("clientForm"),
+    clientName: document.getElementById("clientName"),
+    clientWhatsapp: document.getElementById("clientWhatsapp"),
+    clientEmail: document.getElementById("clientEmail"),
+    clientList: document.getElementById("clientList"),
+    dailyNotes: document.getElementById("dailyNotes"),
+    dailyReport: document.getElementById("dailyReport"),
+    copyReportBtn: document.getElementById("copyReportBtn"),
+    projectTagGrid: document.getElementById("projectTagGrid"),
+    projectLinkForm: document.getElementById("projectLinkForm"),
+    projectLinkTag: document.getElementById("projectLinkTag"),
+    projectLinkTitle: document.getElementById("projectLinkTitle"),
+    projectLinkUrl: document.getElementById("projectLinkUrl"),
+    projectReportForm: document.getElementById("projectReportForm"),
+    projectReportTag: document.getElementById("projectReportTag"),
+    projectReportText: document.getElementById("projectReportText"),
+    projectReportList: document.getElementById("projectReportList"),
+    copyProjectReportBtn: document.getElementById("copyProjectReportBtn"),
+    workProgramForm: document.getElementById("workProgramForm"),
+    workProgramDate: document.getElementById("workProgramDate"),
+    workProgramTag: document.getElementById("workProgramTag"),
+    workProgramTitle: document.getElementById("workProgramTitle"),
+    workProgramOwner: document.getElementById("workProgramOwner"),
+    workProgramAmount: document.getElementById("workProgramAmount"),
+    workDashboardProject: document.getElementById("workDashboardProject"),
+    workDashboardStart: document.getElementById("workDashboardStart"),
+    workDashboardEnd: document.getElementById("workDashboardEnd"),
+    clearWorkDashboardFiltersBtn: document.getElementById("clearWorkDashboardFiltersBtn"),
+    workDashboardSummary: document.getElementById("workDashboardSummary"),
+    workDashboardChart: document.getElementById("workDashboardChart"),
+    workProgramHead: document.getElementById("workProgramHead"),
+    workProgramBody: document.getElementById("workProgramBody"),
+    exportBtn: document.getElementById("exportBtn"),
+    importInput: document.getElementById("importInput")
+  };
+
+  function uid() {
+    return globalThis.crypto && globalThis.crypto.randomUUID
+      ? globalThis.crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  }
+
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function loadData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        migrateData(data);
+        return data;
+      }
+
+      const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacy) {
+        const data = migrateLegacy(JSON.parse(legacy));
+        migrateData(data);
+        return data;
+      }
+    } catch {
+      return freshData();
+    }
+
+    return freshData();
+  }
+
+  function freshData() {
+    return {
+      days: {},
+      members: defaultMembers.map((member) => ({ ...member })),
+      clients: [],
+      projectHub: { links: [], reports: [], workPrograms: [] },
+      notificationLog: {},
+      teamMemberVersion: TEAM_MEMBER_VERSION
+    };
+  }
+
+  function migrateLegacy(legacy) {
+    const data = freshData();
+    Object.entries(legacy.days || {}).forEach(([date, day]) => {
+      data.days[date] = {
+        notes: day.notes || "",
+        tasks: (day.tasks || []).map((task) => ({
+          id: task.id || uid(),
+          title: task.title || "Untitled task",
+          departmentId: mapLegacyDepartment(task.area, task.category),
+          category: task.category || "Planning",
+          priority: task.priority || "Medium",
+          owner: task.owner || OWNER_NAME,
+          clientId: "",
+          deadline: task.deadline || "",
+          reminderMinutes: Number(task.reminderMinutes || DEFAULT_REMINDER_MINUTES),
+          done: Boolean(task.done),
+          createdAt: task.createdAt || new Date().toISOString(),
+          completedAt: task.completedAt || null
+        }))
+      };
+    });
+
+    (legacy.teamMembers || []).forEach((member) => {
+      if (!data.members.some((item) => item.name.toLowerCase() === member.name.toLowerCase())) {
+        data.members.push({
+          id: uid(),
+          name: member.name,
+          role: member.role || "Team Member",
+          departmentId: "team-operations",
+          whatsapp: member.whatsapp || "",
+          email: member.email || "",
+          telegram: member.telegram || ""
+        });
+      }
+    });
+
+    return data;
+  }
+
+  function mapLegacyDepartment(area, category) {
+    if (category === "Lead Generation") return "lead-generation";
+    if (category === "Email Marketing") return "email-marketing";
+    if (category === "Market Research") return "market-research";
+    if (area === "Project Management") return "project-management";
+    return "team-operations";
+  }
+
+  function migrateData(data) {
+    if (!data.days || typeof data.days !== "object") data.days = {};
+    if (!Array.isArray(data.members)) data.members = [];
+    if (!Array.isArray(data.clients)) data.clients = [];
+    if (!data.projectHub || typeof data.projectHub !== "object") data.projectHub = { links: [], reports: [], workPrograms: [] };
+    if (!Array.isArray(data.projectHub.links)) data.projectHub.links = [];
+    if (!Array.isArray(data.projectHub.reports)) data.projectHub.reports = [];
+    if (!Array.isArray(data.projectHub.workPrograms)) data.projectHub.workPrograms = [];
+    if (!data.notificationLog || typeof data.notificationLog !== "object") data.notificationLog = {};
+
+    if (data.teamMemberVersion !== TEAM_MEMBER_VERSION) {
+      data.members = defaultMembers.map((member) => ({ ...member }));
+      data.teamMemberVersion = TEAM_MEMBER_VERSION;
+    }
+
+    defaultMembers.forEach((member) => {
+      if (!data.members.some((item) => item.name.toLowerCase() === member.name.toLowerCase())) {
+        data.members.push({ ...member });
+      }
+    });
+
+    data.members = data.members
+      .filter((member) => member.name)
+      .map((member) => ({
+        id: member.id || uid(),
+        name: member.name.trim(),
+        role: (member.role || "Team Member").trim(),
+        departmentId: member.departmentId || "team-operations",
+        whatsapp: (member.whatsapp || "").trim(),
+        email: (member.email || "").trim(),
+        telegram: (member.telegram || "").trim(),
+        locked: Boolean(member.locked)
+      }))
+      .filter((member, index, members) => members.findIndex((item) => item.name.toLowerCase() === member.name.toLowerCase()) === index);
+
+    data.clients = data.clients.map((client) => ({
+      id: client.id || uid(),
+      name: (client.name || "Client").trim(),
+      whatsapp: (client.whatsapp || "").trim(),
+      email: (client.email || "").trim()
+    }));
+
+    data.projectHub.links = data.projectHub.links.map((link) => ({
+      id: link.id || uid(),
+      tag: projectTags.includes(link.tag) ? link.tag : projectTags[0],
+      title: (link.title || "Untitled link").trim(),
+      url: (link.url || "").trim(),
+      createdAt: link.createdAt || new Date().toISOString()
+    })).filter((link) => link.url);
+
+    data.projectHub.reports = data.projectHub.reports.map((report) => ({
+      id: report.id || uid(),
+      tag: projectTags.includes(report.tag) ? report.tag : projectTags[0],
+      text: (report.text || "").trim(),
+      createdAt: report.createdAt || new Date().toISOString()
+    })).filter((report) => report.text);
+
+    data.projectHub.workPrograms = data.projectHub.workPrograms.map((item) => ({
+      id: item.id || uid(),
+      date: item.date || todayIso(),
+      tag: projectTags.includes(item.tag) ? item.tag : projectTags[0],
+      title: (item.title || "Work item").trim(),
+      owner: (item.owner || "").trim(),
+      amount: Number(item.amount || 0),
+      createdAt: item.createdAt || new Date().toISOString()
+    }));
+
+    Object.values(data.days).forEach((day) => {
+      if (!Array.isArray(day.tasks)) day.tasks = [];
+      if (typeof day.notes !== "string") day.notes = "";
+      day.tasks.forEach((task) => {
+        task.id = task.id || uid();
+        task.title = task.title || "Untitled task";
+        task.departmentId = departments.some((department) => department.id === task.departmentId) ? task.departmentId : "team-operations";
+        task.category = task.category || getDepartment(task.departmentId).categories[0];
+        task.priority = task.priority || "Medium";
+        task.owner = task.owner || OWNER_NAME;
+        task.clientId = task.clientId || "";
+        task.deadline = task.deadline || "";
+        task.reminderMinutes = Number(task.reminderMinutes || DEFAULT_REMINDER_MINUTES);
+        task.done = Boolean(task.done);
+        task.createdAt = task.createdAt || new Date().toISOString();
+        task.completedAt = task.completedAt || null;
+      });
+    });
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+    els.savedState.textContent = "Saved";
+  }
+
+  function ensureDay(date) {
+    if (!state.data.days[date]) {
+      state.data.days[date] = { tasks: [], notes: "" };
+    }
+    return state.data.days[date];
+  }
+
+  function getDepartment(id) {
+    return departments.find((department) => department.id === id) || departments[0];
+  }
+
+  function getMember(name) {
+    return state.data.members.find((member) => member.name === name) || state.data.members[0];
+  }
+
+  function getClient(id) {
+    return state.data.clients.find((client) => client.id === id) || null;
+  }
+
+  function selectedDepartment() {
+    return state.selectedDepartmentId ? getDepartment(state.selectedDepartmentId) : null;
+  }
+
+  function tasksForSelectedDate() {
+    return ensureDay(state.selectedDate).tasks;
+  }
+
+  function filteredTasks() {
+    let tasks = tasksForSelectedDate();
+    if (state.selectedDepartmentId) {
+      tasks = tasks.filter((task) => task.departmentId === state.selectedDepartmentId);
+    }
+    if (state.activeFilter === "pending") {
+      tasks = tasks.filter((task) => !task.done);
+    }
+    if (state.activeFilter === "completed") {
+      tasks = tasks.filter((task) => task.done);
+    }
+    return tasks.sort((a, b) => priorityWeight(b.priority) - priorityWeight(a.priority) || (a.deadline || "z").localeCompare(b.deadline || "z"));
+  }
+
+  function priorityWeight(priority) {
+    return { Low: 1, Medium: 2, High: 3 }[priority] || 2;
+  }
+
+  function render() {
+    const day = ensureDay(state.selectedDate);
+    const allTasks = day.tasks;
+    const visibleTasks = filteredTasks();
+    const done = allTasks.filter((task) => task.done).length;
+    const pending = allTasks.length - done;
+    const overdue = allTasks.filter(isOverdue).length;
+    const progress = allTasks.length ? Math.round((done / allTasks.length) * 100) : 0;
+    const active = selectedDepartment();
+
+    els.datePicker.value = state.selectedDate;
+    els.dayName.textContent = formatDayName(state.selectedDate);
+    els.pageTitle.textContent = active ? `${active.name} Dashboard` : "All Department Progress";
+    els.totalCount.textContent = allTasks.length;
+    els.doneCount.textContent = done;
+    els.pendingCount.textContent = pending;
+    els.overdueCount.textContent = overdue;
+    els.progressFill.style.width = `${progress}%`;
+    els.progressLabel.textContent = `${progress}% complete across ${departments.length} departments`;
+    els.composerTitle.textContent = active ? `Add task to ${active.name}` : "Add task to any department";
+    els.activeDepartmentLabel.textContent = active ? active.name : "Master View";
+    els.taskListTitle.textContent = active ? `${active.name} Tasks` : "All Department Tasks";
+    els.dailyNotes.value = day.notes;
+
+    renderDepartmentNav();
+    renderDepartmentGrid();
+    renderFilterButtons();
+    renderDepartmentOptions();
+    renderOwnerOptions();
+    renderClientOptions();
+    renderTasks(visibleTasks);
+    renderMembers();
+    renderClients();
+    renderReport();
+    renderProjectHub();
+    updateNotificationStatus();
+  }
+
+  function renderDepartmentNav() {
+    els.departmentNav.innerHTML = "";
+    departments.forEach((department) => {
+      const button = document.createElement("button");
+      button.className = "nav-item";
+      button.classList.toggle("active", state.selectedDepartmentId === department.id);
+      button.type = "button";
+      button.dataset.department = department.id;
+      button.innerHTML = `<span class="nav-dot" style="background:${department.color}"></span><span>${department.name}</span>`;
+      button.addEventListener("click", () => selectDepartment(department.id));
+      els.departmentNav.appendChild(button);
+    });
+  }
+
+  function renderDepartmentGrid() {
+    els.departmentGrid.innerHTML = "";
+    departments.forEach((department) => {
+      const tasks = tasksForSelectedDate().filter((task) => task.departmentId === department.id);
+      const done = tasks.filter((task) => task.done).length;
+      const pending = tasks.length - done;
+      const overdue = tasks.filter(isOverdue).length;
+      const progress = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+      const card = document.createElement("button");
+      card.className = "department-card";
+      card.type = "button";
+      card.classList.toggle("active", state.selectedDepartmentId === department.id);
+      card.style.setProperty("--department-color", department.color);
+      card.innerHTML = `
+        <span class="department-badge">${department.short}</span>
+        <strong>${department.name}</strong>
+        <span>${tasks.length} tasks / ${pending} pending / ${overdue} overdue</span>
+        <span class="progress-track"><span style="width:${progress}%"></span></span>
+        <span class="card-progress">${progress}% complete</span>
+      `;
+      card.addEventListener("click", () => selectDepartment(department.id));
+      els.departmentGrid.appendChild(card);
+    });
+  }
+
+  function renderFilterButtons() {
+    document.querySelectorAll(".filter-button").forEach((button) => {
+      button.classList.toggle("active", button.dataset.filter === state.activeFilter);
+    });
+  }
+
+  function renderDepartmentOptions() {
+    const current = els.taskDepartment.value || state.selectedDepartmentId || departments[0].id;
+    const memberCurrent = els.memberDepartment.value || state.selectedDepartmentId || departments[0].id;
+    els.taskDepartment.innerHTML = "";
+    els.memberDepartment.innerHTML = "";
+
+    departments.forEach((department) => {
+      els.taskDepartment.appendChild(new Option(department.name, department.id));
+      els.memberDepartment.appendChild(new Option(department.name, department.id));
+    });
+
+    els.taskDepartment.value = departments.some((department) => department.id === current) ? current : departments[0].id;
+    els.memberDepartment.value = departments.some((department) => department.id === memberCurrent) ? memberCurrent : departments[0].id;
+    renderCategoryOptions();
+  }
+
+  function renderCategoryOptions() {
+    const department = getDepartment(els.taskDepartment.value || state.selectedDepartmentId || departments[0].id);
+    const current = els.taskCategory.value;
+    els.taskCategory.innerHTML = "";
+    department.categories.forEach((category) => els.taskCategory.appendChild(new Option(category, category)));
+    els.taskCategory.value = department.categories.includes(current) ? current : department.categories[0];
+  }
+
+  function renderOwnerOptions() {
+    const current = els.taskOwner.value || OWNER_NAME;
+    els.taskOwner.innerHTML = "";
+    state.data.members.forEach((member) => {
+      els.taskOwner.appendChild(new Option(`${member.name} - ${member.role}`, member.name));
+    });
+    els.taskOwner.value = state.data.members.some((member) => member.name === current) ? current : OWNER_NAME;
+  }
+
+  function renderClientOptions() {
+    const current = els.taskClient.value;
+    els.taskClient.innerHTML = "";
+    els.taskClient.appendChild(new Option("No client", ""));
+    state.data.clients.forEach((client) => els.taskClient.appendChild(new Option(client.name, client.id)));
+    els.taskClient.value = state.data.clients.some((client) => client.id === current) ? current : "";
+  }
+
+  function renderTasks(tasks) {
+    els.taskList.innerHTML = "";
+    if (!tasks.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No tasks in this view yet.";
+      els.taskList.appendChild(empty);
+      return;
+    }
+
+    tasks.forEach((task) => els.taskList.appendChild(buildTaskNode(task)));
+  }
+
+  function buildTaskNode(task) {
+    const node = els.taskTemplate.content.firstElementChild.cloneNode(true);
+    const department = getDepartment(task.departmentId);
+    const client = getClient(task.clientId);
+    node.classList.toggle("done", task.done);
+    node.classList.toggle("overdue", isOverdue(task));
+    node.classList.toggle("due-today", isDueToday(task));
+    node.style.setProperty("--department-color", department.color);
+    node.dataset.id = task.id;
+    node.querySelector(".task-title").textContent = task.title;
+    node.querySelector(".department").textContent = department.name;
+    node.querySelector(".category").textContent = task.category;
+    node.querySelector(".owner").textContent = task.owner;
+    node.querySelector(".client").textContent = client ? client.name : "Internal";
+    node.querySelector(".deadline").textContent = formatDeadline(task.deadline);
+
+    const priority = node.querySelector(".priority-pill");
+    priority.textContent = task.priority;
+    priority.classList.add(`priority-${task.priority.toLowerCase()}`);
+
+    node.querySelector(".check-button").addEventListener("click", () => toggleTask(task.id));
+    node.querySelector(".delete-button").addEventListener("click", () => deleteTask(task.id));
+    node.querySelector(".notify-button").addEventListener("click", () => sendAutomaticNotification(task, state.selectedDate, "manual"));
+    node.querySelector(".whatsapp-button").href = buildWhatsAppUrl(task);
+    node.querySelector(".email-button").href = buildEmailUrl(task);
+    return node;
+  }
+
+  function renderMembers() {
+    els.memberList.innerHTML = "";
+    state.data.members.forEach((member) => {
+      const department = getDepartment(member.departmentId);
+      const row = document.createElement("div");
+      row.className = "mini-row";
+      row.innerHTML = `
+        <div>
+          <strong>${escapeHtml(member.name)}</strong>
+          <span>${escapeHtml(member.role)} / ${escapeHtml(department.name)}</span>
+          <small>${member.email || "No email"} / ${member.telegram || "No Telegram"} / ${member.whatsapp || "No WhatsApp"}</small>
+        </div>
+      `;
+      if (!member.locked) {
+        const button = document.createElement("button");
+        button.className = "mini-danger";
+        button.type = "button";
+        button.textContent = "Remove";
+        button.addEventListener("click", () => removeMember(member.id));
+        row.appendChild(button);
+      }
+      els.memberList.appendChild(row);
+    });
+  }
+
+  function renderClients() {
+    els.clientList.innerHTML = "";
+    if (!state.data.clients.length) {
+      const empty = document.createElement("p");
+      empty.className = "subtle";
+      empty.textContent = "No clients added yet.";
+      els.clientList.appendChild(empty);
+      return;
+    }
+
+    state.data.clients.forEach((client) => {
+      const row = document.createElement("div");
+      row.className = "mini-row";
+      row.innerHTML = `
+        <div>
+          <strong>${escapeHtml(client.name)}</strong>
+          <span>${client.email || "No email"} / ${client.whatsapp || "No WhatsApp"}</span>
+        </div>
+      `;
+      const button = document.createElement("button");
+      button.className = "mini-danger";
+      button.type = "button";
+      button.textContent = "Remove";
+      button.addEventListener("click", () => removeClient(client.id));
+      row.appendChild(button);
+      els.clientList.appendChild(row);
+    });
+  }
+
+  function renderReport() {
+    const tasks = tasksForSelectedDate();
+    const lines = [
+      `Total: ${tasks.length}`,
+      `Completed: ${tasks.filter((task) => task.done).length}`,
+      `Pending: ${tasks.filter((task) => !task.done).length}`,
+      `Overdue: ${tasks.filter(isOverdue).length}`,
+      ...departments.map((department) => `${department.name}: ${tasks.filter((task) => task.departmentId === department.id).length}`)
+    ];
+    els.dailyReport.innerHTML = "";
+    lines.forEach((line) => {
+      const p = document.createElement("p");
+      p.textContent = line;
+      els.dailyReport.appendChild(p);
+    });
+  }
+
+  function renderProjectHub() {
+    renderProjectTagOptions();
+    renderProjectTagCards();
+    renderProjectReports();
+    renderWorkProgramDashboard();
+    if (!els.workProgramDate.value) els.workProgramDate.value = state.selectedDate;
+  }
+
+  function renderProjectTagOptions() {
+    [els.projectLinkTag, els.projectReportTag, els.workProgramTag].forEach((select) => {
+      const current = select.value || projectTags[0];
+      select.innerHTML = "";
+      projectTags.forEach((tag) => select.appendChild(new Option(tag, tag)));
+      select.value = projectTags.includes(current) ? current : projectTags[0];
+    });
+
+    const dashboardCurrent = els.workDashboardProject.value || "all";
+    els.workDashboardProject.innerHTML = "";
+    els.workDashboardProject.appendChild(new Option("All Projects", "all"));
+    projectTags.forEach((tag) => els.workDashboardProject.appendChild(new Option(tag, tag)));
+    els.workDashboardProject.value = dashboardCurrent === "all" || projectTags.includes(dashboardCurrent) ? dashboardCurrent : "all";
+  }
+
+  function renderProjectTagCards() {
+    els.projectTagGrid.innerHTML = "";
+    projectTags.forEach((tag) => {
+      const links = state.data.projectHub.links.filter((link) => link.tag === tag);
+      const reports = state.data.projectHub.reports.filter((report) => report.tag === tag);
+      const workItems = state.data.projectHub.workPrograms.filter((item) => item.tag === tag);
+      const card = document.createElement("section");
+      card.className = "hub-tag-card";
+      card.innerHTML = `
+        <strong>${escapeHtml(tag)}</strong>
+        <span class="subtle">${links.length} links / ${reports.length} reports / ${workItems.length} work entries</span>
+      `;
+
+      if (!links.length) {
+        const empty = document.createElement("span");
+        empty.className = "subtle";
+        empty.textContent = "No sheet or document added.";
+        card.appendChild(empty);
+      }
+
+      links.slice(0, 4).forEach((link) => {
+        const anchor = document.createElement("a");
+        anchor.className = "hub-link";
+        anchor.href = link.url;
+        anchor.target = "_blank";
+        anchor.rel = "noreferrer";
+        anchor.innerHTML = `<span>${escapeHtml(link.title)}</span><small>${escapeHtml(link.url)}</small>`;
+        card.appendChild(anchor);
+      });
+
+      els.projectTagGrid.appendChild(card);
+    });
+  }
+
+  function renderProjectReports() {
+    els.projectReportList.innerHTML = "";
+    const reports = [...state.data.projectHub.reports].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    if (!reports.length) {
+      const empty = document.createElement("p");
+      empty.className = "subtle";
+      empty.textContent = "No project reports added yet.";
+      els.projectReportList.appendChild(empty);
+      return;
+    }
+
+    reports.slice(0, 8).forEach((report) => {
+      const row = document.createElement("div");
+      row.className = "mini-row";
+      row.innerHTML = `
+        <div>
+          <strong>${escapeHtml(report.tag)}</strong>
+          <span>${escapeHtml(formatDateOnly(report.createdAt.slice(0, 10)))}</span>
+          <small>${escapeHtml(report.text)}</small>
+        </div>
+      `;
+      const button = document.createElement("button");
+      button.className = "mini-danger";
+      button.type = "button";
+      button.textContent = "Remove";
+      button.addEventListener("click", () => removeProjectReport(report.id));
+      row.appendChild(button);
+      els.projectReportList.appendChild(row);
+    });
+  }
+
+  function renderWorkProgramDashboard() {
+    const items = filteredWorkProgramItems();
+    renderWorkProgramSummary(items);
+    renderWorkProgramChart(items);
+
+    const dates = [...new Set(items.map((item) => item.date))].sort().reverse();
+    const selectedProject = els.workDashboardProject.value || "all";
+    els.workProgramHead.innerHTML = selectedProject === "all"
+      ? `<tr><th>Date</th>${projectTags.map((tag) => `<th>${escapeHtml(tag)}</th>`).join("")}<th>Total</th></tr>`
+      : `<tr><th>Date</th><th>Project</th><th>Work Program</th><th>Owner</th><th>Quantity</th></tr>`;
+    els.workProgramBody.innerHTML = "";
+
+    if (!dates.length) {
+      const columns = selectedProject === "all" ? projectTags.length + 2 : 5;
+      els.workProgramBody.innerHTML = `<tr><td colspan="${columns}">No work program data for this filter.</td></tr>`;
+      return;
+    }
+
+    if (selectedProject === "all") {
+      dates.forEach((date) => {
+        const rowItems = items.filter((item) => item.date === date);
+        const cells = projectTags.map((tag) => {
+          const tagItems = rowItems.filter((item) => item.tag === tag);
+          const amount = tagItems.reduce((total, item) => total + Number(item.amount || 0), 0);
+          const label = tagItems.length ? `${tagItems.length} item${tagItems.length === 1 ? "" : "s"}${amount ? ` / ${amount}` : ""}` : "-";
+          return `<td>${label}</td>`;
+        }).join("");
+        const totalAmount = rowItems.reduce((total, item) => total + Number(item.amount || 0), 0);
+        const totalLabel = `${rowItems.length} item${rowItems.length === 1 ? "" : "s"}${totalAmount ? ` / ${totalAmount}` : ""}`;
+        els.workProgramBody.insertAdjacentHTML("beforeend", `<tr><td>${escapeHtml(formatDateOnly(date))}</td>${cells}<td>${totalLabel}</td></tr>`);
+      });
+      return;
+    }
+
+    items
+      .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt))
+      .forEach((item) => {
+        els.workProgramBody.insertAdjacentHTML("beforeend", `
+          <tr>
+            <td>${escapeHtml(formatDateOnly(item.date))}</td>
+            <td>${escapeHtml(item.tag)}</td>
+            <td>${escapeHtml(item.title)}</td>
+            <td>${escapeHtml(item.owner || "Unassigned")}</td>
+            <td>${Number(item.amount || 0) || "-"}</td>
+          </tr>
+        `);
+      });
+  }
+
+  function filteredWorkProgramItems() {
+    const selectedProject = els.workDashboardProject.value || "all";
+    const start = els.workDashboardStart.value;
+    const end = els.workDashboardEnd.value;
+    return state.data.projectHub.workPrograms.filter((item) => {
+      if (selectedProject !== "all" && item.tag !== selectedProject) return false;
+      if (start && item.date < start) return false;
+      if (end && item.date > end) return false;
+      return true;
+    });
+  }
+
+  function renderWorkProgramSummary(items) {
+    const totalQuantity = items.reduce((total, item) => total + Number(item.amount || 0), 0);
+    const dates = new Set(items.map((item) => item.date));
+    const owners = new Set(items.map((item) => item.owner).filter(Boolean));
+    const activeProjects = new Set(items.map((item) => item.tag));
+    const boxes = [
+      ["Work Entries", items.length],
+      ["Total Quantity", totalQuantity],
+      ["Active Dates", dates.size],
+      ["Owners", owners.size || activeProjects.size]
+    ];
+    els.workDashboardSummary.innerHTML = boxes.map(([label, value]) => `
+      <div class="hub-summary-box">
+        <strong>${value}</strong>
+        <span>${label}</span>
+      </div>
+    `).join("");
+  }
+
+  function renderWorkProgramChart(items) {
+    const selectedProject = els.workDashboardProject.value || "all";
+    const groups = selectedProject === "all" ? projectTags : [...new Set(items.map((item) => item.date))].sort().reverse().slice(0, 10);
+    const values = groups.map((group) => {
+      const groupItems = selectedProject === "all" ? items.filter((item) => item.tag === group) : items.filter((item) => item.date === group);
+      return {
+        label: selectedProject === "all" ? group : formatDateOnly(group),
+        count: groupItems.length,
+        amount: groupItems.reduce((total, item) => total + Number(item.amount || 0), 0)
+      };
+    });
+    const max = Math.max(1, ...values.map((item) => item.count + item.amount));
+    els.workDashboardChart.innerHTML = values.map((item) => {
+      const value = item.count + item.amount;
+      const width = Math.max(4, Math.round((value / max) * 100));
+      return `
+        <div class="hub-bar-row">
+          <span>${escapeHtml(item.label)}</span>
+          <span class="hub-bar-track"><span class="hub-bar-fill" style="width:${width}%"></span></span>
+          <span>${item.count}${item.amount ? ` / ${item.amount}` : ""}</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function addProjectLink() {
+    state.data.projectHub.links.unshift({
+      id: uid(),
+      tag: els.projectLinkTag.value,
+      title: els.projectLinkTitle.value.trim(),
+      url: els.projectLinkUrl.value.trim(),
+      createdAt: new Date().toISOString()
+    });
+    saveData();
+    renderProjectHub();
+  }
+
+  function addProjectReport() {
+    state.data.projectHub.reports.unshift({
+      id: uid(),
+      tag: els.projectReportTag.value,
+      text: els.projectReportText.value.trim(),
+      createdAt: new Date().toISOString()
+    });
+    saveData();
+    renderProjectHub();
+  }
+
+  function addWorkProgram() {
+    state.data.projectHub.workPrograms.unshift({
+      id: uid(),
+      date: els.workProgramDate.value || state.selectedDate,
+      tag: els.workProgramTag.value,
+      title: els.workProgramTitle.value.trim(),
+      owner: els.workProgramOwner.value.trim(),
+      amount: Number(els.workProgramAmount.value || 0),
+      createdAt: new Date().toISOString()
+    });
+    saveData();
+    renderProjectHub();
+  }
+
+  function removeProjectReport(id) {
+    state.data.projectHub.reports = state.data.projectHub.reports.filter((report) => report.id !== id);
+    saveData();
+    renderProjectHub();
+  }
+
+  function getProjectReportText() {
+    const lines = [`Project Hub Report - ${state.selectedDate}`, ""];
+    projectTags.forEach((tag) => {
+      const links = state.data.projectHub.links.filter((link) => link.tag === tag);
+      const reports = state.data.projectHub.reports.filter((report) => report.tag === tag);
+      const workItems = state.data.projectHub.workPrograms.filter((item) => item.tag === tag);
+      lines.push(`${tag}: ${links.length} links, ${reports.length} reports, ${workItems.length} work entries`);
+      reports.slice(0, 3).forEach((report) => lines.push(`- ${report.text}`));
+      lines.push("");
+    });
+    return lines.join("\n");
+  }
+
+  function createTask() {
+    return {
+      id: uid(),
+      title: els.taskTitle.value.trim(),
+      departmentId: els.taskDepartment.value,
+      category: els.taskCategory.value,
+      priority: els.taskPriority.value,
+      owner: els.taskOwner.value,
+      clientId: els.taskClient.value,
+      deadline: els.taskDeadline.value,
+      reminderMinutes: Number(els.taskReminder.value || DEFAULT_REMINDER_MINUTES),
+      done: false,
+      createdAt: new Date().toISOString(),
+      completedAt: null
+    };
+  }
+
+  function addTask(task, shouldNotify = true) {
+    ensureDay(state.selectedDate).tasks.unshift(task);
+    saveData();
+    render();
+    if (shouldNotify) sendAutomaticNotification(task, state.selectedDate, "created");
+  }
+
+  function selectDepartment(id) {
+    state.selectedDepartmentId = id;
+    state.activeFilter = "all";
+    els.taskDepartment.value = id;
+    renderCategoryOptions();
+    render();
+  }
+
+  function toggleTask(id) {
+    const task = tasksForSelectedDate().find((item) => item.id === id);
+    if (!task) return;
+    task.done = !task.done;
+    task.completedAt = task.done ? new Date().toISOString() : null;
+    saveData();
+    render();
+  }
+
+  function deleteTask(id) {
+    const day = ensureDay(state.selectedDate);
+    day.tasks = day.tasks.filter((task) => task.id !== id);
+    saveData();
+    render();
+  }
+
+  function addMember() {
+    const name = els.memberName.value.trim();
+    if (!name) return;
+    if (state.data.members.some((member) => member.name.toLowerCase() === name.toLowerCase())) {
+      alert("This member already exists.");
+      return;
+    }
+    state.data.members.push({
+      id: uid(),
+      name,
+      role: els.memberRole.value.trim() || "Team Member",
+      departmentId: els.memberDepartment.value,
+      whatsapp: els.memberWhatsapp.value.trim(),
+      email: els.memberEmail.value.trim(),
+      telegram: els.memberTelegram.value.trim()
+    });
+    saveData();
+    render();
+  }
+
+  function removeMember(id) {
+    const member = state.data.members.find((item) => item.id === id);
+    if (!member || member.locked) return;
+    const assigned = tasksForSelectedDate().filter((task) => task.owner === member.name).length;
+    if (assigned && !confirm(`${member.name} has ${assigned} tasks today. Remove member anyway?`)) return;
+    state.data.members = state.data.members.filter((item) => item.id !== id);
+    saveData();
+    render();
+  }
+
+  function addClient() {
+    const name = els.clientName.value.trim();
+    if (!name) return;
+    state.data.clients.push({
+      id: uid(),
+      name,
+      whatsapp: els.clientWhatsapp.value.trim(),
+      email: els.clientEmail.value.trim()
+    });
+    saveData();
+    render();
+  }
+
+  function removeClient(id) {
+    Object.values(state.data.days).forEach((day) => {
+      day.tasks.forEach((task) => {
+        if (task.clientId === id) task.clientId = "";
+      });
+    });
+    state.data.clients = state.data.clients.filter((client) => client.id !== id);
+    saveData();
+    render();
+  }
+
+  function loadTemplates() {
+    const existing = new Set(tasksForSelectedDate().map((task) => `${task.departmentId}:${task.title.toLowerCase()}`));
+    const created = [];
+    templates.forEach(([title, departmentId, category, priority, owner]) => {
+      const key = `${departmentId}:${title.toLowerCase()}`;
+      if (existing.has(key)) return;
+      const task = {
+        id: uid(),
+        title,
+        departmentId,
+        category,
+        priority,
+        owner,
+        clientId: "",
+        deadline: "",
+        reminderMinutes: DEFAULT_REMINDER_MINUTES,
+        done: false,
+        createdAt: new Date().toISOString(),
+        completedAt: null
+      };
+      tasksForSelectedDate().push(task);
+      created.push(task);
+    });
+    saveData();
+    render();
+    created.forEach((task) => sendAutomaticNotification(task, state.selectedDate, "created"));
+  }
+
+  function clearDone() {
+    const day = ensureDay(state.selectedDate);
+    day.tasks = day.tasks.filter((task) => !task.done);
+    saveData();
+    render();
+  }
+
+  function moveDate(days) {
+    const date = new Date(`${state.selectedDate}T00:00:00`);
+    date.setDate(date.getDate() + days);
+    state.selectedDate = date.toISOString().slice(0, 10);
+    render();
+  }
+
+  function getRecipients(task) {
+    const recipients = [];
+    const owner = getMember(task.owner);
+    const manager = getMember(OWNER_NAME);
+    if (manager) recipients.push(manager);
+    if (owner && owner.name !== OWNER_NAME) recipients.push(owner);
+    return recipients.filter((person, index, people) => people.findIndex((item) => item.name === person.name) === index);
+  }
+
+  async function sendAutomaticNotification(task, date, eventType) {
+    const owner = getMember(task.owner);
+    const client = getClient(task.clientId);
+    const whatsappNumber = owner.whatsapp || (client && client.whatsapp) || OWNER_WHATSAPP;
+    const payload = {
+      task,
+      date,
+      eventType,
+      recipients: getRecipients(task),
+      ownerEmail: owner.email || "",
+      whatsappNumber: normalizePhone(whatsappNumber),
+      message: buildNotificationMessage(task, eventType)
+    };
+
+    try {
+      const response = await fetch(AUTO_NOTIFY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      const sent = (result.email && result.email.sent) || (result.telegram && result.telegram.sent) || (result.whatsapp && result.whatsapp.sent);
+      const saved = (result.email && result.email.saved) || (result.telegram && result.telegram.saved) || (result.whatsapp && result.whatsapp.saved);
+      els.autoNotifyStatus.textContent = sent
+        ? "Auto notification sent."
+        : saved
+          ? "Notification saved to outbox. Add provider settings to send live."
+          : "Notification could not be sent.";
+    } catch {
+      els.autoNotifyStatus.textContent = "Start the auto-send server for automatic notifications.";
+    }
+  }
+
+  function checkDeadlineNotifications() {
+    const now = Date.now();
+    const canShowBrowserAlert = "Notification" in window && Notification.permission === "granted";
+    Object.entries(state.data.days).forEach(([date, day]) => {
+      day.tasks.forEach((task) => {
+        if (!task.deadline || task.done) return;
+        const deadlineTime = new Date(task.deadline).getTime();
+        const reminderTime = deadlineTime - Number(task.reminderMinutes || 0) * 60 * 1000;
+        const key = `${task.id}:${task.deadline}:${task.reminderMinutes}`;
+        if (state.data.notificationLog[key] || now < reminderTime) return;
+        state.data.notificationLog[key] = new Date().toISOString();
+        saveData();
+        if (canShowBrowserAlert) {
+          new Notification("Task deadline reminder", { body: `${task.title} - ${formatDeadline(task.deadline)}`, tag: key });
+        }
+        sendAutomaticNotification(task, date, "reminder");
+      });
+    });
+  }
+
+  function buildNotificationMessage(task, eventType) {
+    const department = getDepartment(task.departmentId);
+    const client = getClient(task.clientId);
+    const label = eventType === "created" ? "New task assigned" : eventType === "manual" ? "Task notification" : "Task deadline reminder";
+    return [
+      label,
+      `Department: ${department.name}`,
+      `Task: ${task.title}`,
+      `Owner: ${task.owner}`,
+      `Client: ${client ? client.name : "Internal"}`,
+      `Priority: ${task.priority}`,
+      `Deadline: ${task.deadline ? formatDeadline(task.deadline) : "No deadline"}`,
+      `Reminder: ${formatReminder(task.reminderMinutes)}`,
+      `Date: ${state.selectedDate}`
+    ].join("\n");
+  }
+
+  function buildWhatsAppUrl(task) {
+    const client = getClient(task.clientId);
+    const owner = getMember(task.owner);
+    const number = owner.whatsapp || (client && client.whatsapp) || OWNER_WHATSAPP;
+    return `https://wa.me/${normalizePhone(number)}?text=${encodeURIComponent(buildNotificationMessage(task, "manual"))}`;
+  }
+
+  function buildEmailUrl(task) {
+    const client = getClient(task.clientId);
+    const owner = getMember(task.owner);
+    const email = owner.email || (client && client.email) || "";
+    const subject = `Task update: ${task.title}`;
+    const body = buildNotificationMessage(task, "manual");
+    if (!email) {
+      return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function normalizePhone(value) {
+    const clean = String(value || OWNER_WHATSAPP).replace(/[^\d]/g, "");
+    if (clean.startsWith("0")) return `880${clean.slice(1)}`;
+    return clean || OWNER_WHATSAPP;
+  }
+
+  function isOverdue(task) {
+    return Boolean(task.deadline && !task.done && new Date(task.deadline).getTime() < Date.now());
+  }
+
+  function isDueToday(task) {
+    return Boolean(task.deadline && !task.done && task.deadline.slice(0, 10) === todayIso());
+  }
+
+  function formatDeadline(deadline) {
+    if (!deadline) return "No deadline";
+    const value = new Date(deadline);
+    const label = value.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    if (value.getTime() < Date.now()) return `Overdue - ${label}`;
+    if (deadline.slice(0, 10) === todayIso()) return `Due today - ${label}`;
+    return `Deadline - ${label}`;
+  }
+
+  function formatReminder(minutes) {
+    const value = Number(minutes || 0);
+    if (value === 0) return "At deadline";
+    if (value === 15) return "15 minutes before";
+    if (value === 30) return "30 minutes before";
+    if (value === 60) return "1 hour before";
+    if (value === 1440) return "1 day before";
+    return `${value} minutes before`;
+  }
+
+  function formatDayName(date) {
+    const selected = new Date(`${date}T00:00:00`);
+    const label = selected.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    return date === todayIso() ? `Today - ${label}` : label;
+  }
+
+  function formatDateOnly(date) {
+    if (!date) return "No date";
+    return new Date(`${date}T00:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function getReportText() {
+    const tasks = tasksForSelectedDate();
+    return [
+      `Master Dashboard Report - ${state.selectedDate}`,
+      `Total: ${tasks.length}`,
+      `Completed: ${tasks.filter((task) => task.done).length}`,
+      `Pending: ${tasks.filter((task) => !task.done).length}`,
+      `Overdue: ${tasks.filter(isOverdue).length}`,
+      "",
+      ...departments.map((department) => {
+        const departmentTasks = tasks.filter((task) => task.departmentId === department.id);
+        const done = departmentTasks.filter((task) => task.done).length;
+        return `${department.name}: ${done}/${departmentTasks.length} complete`;
+      }),
+      "",
+      "Pending Tasks:",
+      ...tasks.filter((task) => !task.done).map((task) => `- ${task.title} (${getDepartment(task.departmentId).name}, ${task.owner}) - ${formatDeadline(task.deadline)}`),
+      "",
+      `Notes: ${ensureDay(state.selectedDate).notes || "None"}`
+    ].join("\n");
+  }
+
+  function updateNotificationStatus() {
+    if (!("Notification" in window)) {
+      els.notificationStatus.textContent = "Browser alerts are not supported here.";
+      els.enableNotificationsBtn.disabled = true;
+      return;
+    }
+    if (Notification.permission === "granted") {
+      els.notificationStatus.textContent = "Browser alerts are active.";
+      els.enableNotificationsBtn.textContent = "Browser Alerts Enabled";
+      return;
+    }
+    if (Notification.permission === "denied") {
+      els.notificationStatus.textContent = "Browser alerts are blocked.";
+      els.enableNotificationsBtn.textContent = "Alerts Blocked";
+      return;
+    }
+    els.notificationStatus.textContent = "Enable alerts for local deadline popups.";
+  }
+
+  async function requestNotifications() {
+    if ("Notification" in window && Notification.permission === "default") {
+      await Notification.requestPermission();
+    }
+    updateNotificationStatus();
+    checkDeadlineNotifications();
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "\"": "&quot;",
+      "'": "&#039;"
+    }[char]));
+  }
+
+  els.masterViewBtn.addEventListener("click", () => {
+    state.selectedDepartmentId = null;
+    state.activeFilter = "all";
+    render();
+  });
+
+  els.loadTemplateBtn.addEventListener("click", loadTemplates);
+  els.clearDoneBtn.addEventListener("click", clearDone);
+  els.enableNotificationsBtn.addEventListener("click", requestNotifications);
+  els.prevDayBtn.addEventListener("click", () => moveDate(-1));
+  els.nextDayBtn.addEventListener("click", () => moveDate(1));
+  els.datePicker.addEventListener("change", () => {
+    state.selectedDate = els.datePicker.value || todayIso();
+    render();
+  });
+
+  els.taskDepartment.addEventListener("change", renderCategoryOptions);
+  els.taskForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    addTask(createTask());
+    els.taskForm.reset();
+    els.taskDepartment.value = state.selectedDepartmentId || departments[0].id;
+    renderCategoryOptions();
+    els.taskPriority.value = "Medium";
+    els.taskOwner.value = OWNER_NAME;
+    els.taskReminder.value = String(DEFAULT_REMINDER_MINUTES);
+    els.taskTitle.focus();
+  });
+
+  document.querySelectorAll(".filter-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".filter-button").forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+      state.activeFilter = button.dataset.filter;
+      render();
+    });
+  });
+
+  els.memberForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    addMember();
+    els.memberForm.reset();
+    els.memberDepartment.value = state.selectedDepartmentId || departments[0].id;
+  });
+
+  els.clientForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    addClient();
+    els.clientForm.reset();
+  });
+
+  els.projectLinkForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    addProjectLink();
+    els.projectLinkForm.reset();
+    renderProjectTagOptions();
+  });
+
+  els.projectReportForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    addProjectReport();
+    els.projectReportForm.reset();
+    renderProjectTagOptions();
+  });
+
+  els.workProgramForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    addWorkProgram();
+    const date = els.workProgramDate.value;
+    els.workProgramForm.reset();
+    els.workProgramDate.value = date || state.selectedDate;
+    renderProjectTagOptions();
+  });
+
+  [els.workDashboardProject, els.workDashboardStart, els.workDashboardEnd].forEach((control) => {
+    control.addEventListener("change", renderWorkProgramDashboard);
+  });
+
+  els.clearWorkDashboardFiltersBtn.addEventListener("click", () => {
+    els.workDashboardProject.value = "all";
+    els.workDashboardStart.value = "";
+    els.workDashboardEnd.value = "";
+    renderWorkProgramDashboard();
+  });
+
+  els.dailyNotes.addEventListener("input", () => {
+    els.savedState.textContent = "Saving...";
+    ensureDay(state.selectedDate).notes = els.dailyNotes.value;
+    saveData();
+    renderReport();
+  });
+
+  els.copyReportBtn.addEventListener("click", async () => {
+    const report = getReportText();
+    try {
+      await navigator.clipboard.writeText(report);
+      els.copyReportBtn.textContent = "Copied";
+      setTimeout(() => {
+        els.copyReportBtn.textContent = "Copy Report";
+      }, 1200);
+    } catch {
+      alert(report);
+    }
+  });
+
+  els.copyProjectReportBtn.addEventListener("click", async () => {
+    const report = getProjectReportText();
+    try {
+      await navigator.clipboard.writeText(report);
+      els.copyProjectReportBtn.textContent = "Copied";
+      setTimeout(() => {
+        els.copyProjectReportBtn.textContent = "Copy Project Report";
+      }, 1200);
+    } catch {
+      alert(report);
+    }
+  });
+
+  els.exportBtn.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `accord-master-dashboard-${todayIso()}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+
+  els.importInput.addEventListener("change", async () => {
+    const [file] = els.importInput.files;
+    if (!file) return;
+    try {
+      const imported = JSON.parse(await file.text());
+      migrateData(imported);
+      state.data = imported;
+      saveData();
+      render();
+    } catch {
+      alert("This backup file could not be imported.");
+    } finally {
+      els.importInput.value = "";
+    }
+  });
+
+  ensureDay(state.selectedDate);
+  render();
+  setInterval(checkDeadlineNotifications, NOTIFICATION_CHECK_MS);
+  checkDeadlineNotifications();
+})();
+
+    </script>
+  </body>
+</html>
+

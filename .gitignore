@@ -1,0 +1,16 @@
+# Runtime/cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Local logs and generated notification records
+*.log
+notification_outbox.jsonl
+notification_outbox*.jsonl
+telegram_chat_ids_found.txt
+
+# Local private credentials
+notification_config.json
+
+# Browser/export backups
+accord-master-dashboard-*.json
